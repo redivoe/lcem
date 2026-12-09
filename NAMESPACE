@@ -7,5 +7,7 @@ export(all_pair_indices)
 export(blocked_pair_indices)
 export(compare_pairs)
 export(lca_em)
-importFrom(stats,logLik)
-importFrom(stats,predict)
+importFrom(stats,
+  logLik,
+  predict
+)

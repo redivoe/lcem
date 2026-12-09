@@ -4,15 +4,16 @@ Version: 0.1.2
 Authors@R: person("Edoardo", "Redivo", role = c("aut", "cre"),
     email = "edoardo.redivo@unibo.it")
 Description: Fits latent class models for categorical variables with any
-    number of levels using expectation-maximisation on distinct response
-    patterns. Independent Dirichlet priors give maximum a posteriori
-    estimates, with maximum likelihood as the uniform-prior default.
-    The package also provides helper functions for constructing the
-    comparison data needed to apply latent class models for record
+    number of levels using the expectation-maximization (EM) algorithm.
+    Estimation is performed on distinct response patterns rather than
+    individual observations. Independent Dirichlet priors give maximum
+    a posteriori estimates, with maximum likelihood as the uniform-prior
+    default. The package also provides helper functions for constructing
+    the comparison data needed to apply latent class models in record
     linkage applications.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports: stats, dplyr (>= 1.1.1)
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
