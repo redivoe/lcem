@@ -3,10 +3,10 @@
 S3method(logLik,lca_em)
 S3method(predict,lca_em)
 S3method(print,lca_em)
-export(all_pair_indices)
-export(blocked_pair_indices)
-export(compare_pairs)
 export(lca_em)
+export(pair_compare)
+export(pair_indices_all)
+export(pair_indices_blocked)
 importFrom(stats,
   logLik,
   predict
