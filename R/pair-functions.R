@@ -10,12 +10,12 @@
 #' @return A data frame with columns \code{i1} and \code{i2}, containing the row
 #' indices of the observations in the dataset(s) forming the pairs.
 #' For deduplication, only pairs with \code{i1 < i2} are returned.
-#' @seealso \code{\link{blocked_pair_indices}}, \code{\link{compare_pairs}}
+#' @seealso \code{\link{pair_indices_blocked}}, \code{\link{pair_compare}}
 #' @examples
-#' all_pair_indices(3, 2)
-#' all_pair_indices(3, deduplication = TRUE)
+#' pair_indices_all(3, 2)
+#' pair_indices_all(3, deduplication = TRUE)
 #' @export
-all_pair_indices <- function(n1, n2 = NULL, deduplication = FALSE) {
+pair_indices_all <- function(n1, n2 = NULL, deduplication = FALSE) {
   if (isFALSE(deduplication) && is.null(n2)){
     stop("Size of second dataset (n2) must be provided when deduplication = FALSE.")
   }
@@ -40,14 +40,14 @@ all_pair_indices <- function(n1, n2 = NULL, deduplication = FALSE) {
 #'
 #' @param X1 Data frame or matrix containing the first dataset.
 #' @param X2 Data frame or matrix containing the second dataset. Ignored when \code{deduplication = TRUE}.
-#' @inheritParams all_pair_indices
+#' @inheritParams pair_indices_all
 #' @param blocking_vars Column names of the blocking variables.
 #' @return A data frame with columns \code{i1} and \code{i2}, containing the row
 #' indices of the observations in the dataset(s) forming the pairs.
 #' For deduplication, only pairs with \code{i1 < i2} are returned.
-#' @seealso \code{\link{all_pair_indices}}, \code{\link{compare_pairs}}
+#' @seealso \code{\link{pair_indices_all}}, \code{\link{pair_compare}}
 #' @export
-blocked_pair_indices <- function(X1,
+pair_indices_blocked <- function(X1,
                                   X2 = NULL,
                                   deduplication = FALSE,
                                   blocking_vars) {
@@ -90,7 +90,7 @@ blocked_pair_indices <- function(X1,
 #'
 #' @param pair_indices Data frame or matrix with row-index columns \code{i1}
 #'   and \code{i2}, referring to \code{X1} and \code{X2}, respectively.
-#' @inheritParams blocked_pair_indices
+#' @inheritParams pair_indices_blocked
 #' @param deduplication Logical. If \code{TRUE}, both indices refer to \code{X1}.
 #' @param linking_vars Names of the variables to compare.
 #' @param similarity_funs Optional list specifying custom similarity functions for
@@ -101,16 +101,16 @@ blocked_pair_indices <- function(X1,
 #'   used for variables without a corresponding function in \code{similarity_funs}.
 #' @return A matrix with one row per supplied pair and columns named by
 #'   \code{linking_vars}.
-#' @seealso \code{\link{all_pair_indices}}, \code{\link{blocked_pair_indices}}
+#' @seealso \code{\link{pair_indices_all}}, \code{\link{pair_indices_blocked}}
 #' @examples
 #' X1 <- data.frame(name = c("Ada", "Ben", "Carla"), area = c("A", "B", "A"))
 #' X2 <- data.frame(name = c("Ada", "Cara"), area = c("A", "A"))
-#' pairs <- all_pair_indices(nrow(X1), nrow(X2))
-#' compare_pairs(pairs, X1, X2, linking_vars = "name")
-#' pairs <- blocked_pair_indices(X1, X2, blocking_vars = "area")
-#' compare_pairs(pairs, X1, X2, linking_vars = "name")
+#' pairs <- pair_indices_all(nrow(X1), nrow(X2))
+#' pair_compare(pairs, X1, X2, linking_vars = "name")
+#' pairs <- pair_indices_blocked(X1, X2, blocking_vars = "area")
+#' pair_compare(pairs, X1, X2, linking_vars = "name")
 #' @export
-compare_pairs <- function(pair_indices,
+pair_compare <- function(pair_indices,
                           X1,
                           X2 = NULL,
                           deduplication = FALSE,
