@@ -100,7 +100,7 @@ pair_indices_blocked <- function(X1,
 #' @param default_similarity_fun Similarity function used for all linking
 #'   variables without a corresponding function in \code{similarity_funs}.
 #'   It must take two vectors as input and return one comparison value
-#'   per pair. Defaults to exact agreement.
+#'   per pair. Defaults to exact similarity.
 #' @return A matrix with one row per supplied pair and columns named by
 #'   \code{linking_vars}.
 #' @seealso \code{\link{pair_indices_all}}, \code{\link{pair_indices_blocked}}
