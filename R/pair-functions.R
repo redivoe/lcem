@@ -96,9 +96,11 @@ pair_indices_blocked <- function(X1,
 #' @param similarity_funs Optional list specifying custom similarity functions for
 #'   a subset of the linking variables. Each entry must be named after a linking
 #'   variable and contain a function that takes two vectors as input and returns
-#'   one comparison value per pair. If \code{similarity_funs = NULL}, exact
-#'   agreement is used for all linking variables. Otherwise, exact agreement is
-#'   used for variables without a corresponding function in \code{similarity_funs}.
+#'   one comparison value per pair.
+#' @param default_similarity_fun Similarity function used for all linking
+#'   variables without a corresponding function in \code{similarity_funs}.
+#'   It must take two vectors as input and return one comparison value
+#'   per pair. Defaults to exact agreement.
 #' @return A matrix with one row per supplied pair and columns named by
 #'   \code{linking_vars}.
 #' @seealso \code{\link{pair_indices_all}}, \code{\link{pair_indices_blocked}}
@@ -111,16 +113,20 @@ pair_indices_blocked <- function(X1,
 #' pair_compare(pairs, X1, X2, linking_vars = "name")
 #' @export
 pair_compare <- function(pair_indices,
-                          X1,
-                          X2 = NULL,
-                          deduplication = FALSE,
-                          linking_vars,
-                          similarity_funs = NULL){
+                         X1,
+                         X2 = NULL,
+                         deduplication = FALSE,
+                         linking_vars,
+                         similarity_funs = NULL,
+                         default_similarity_fun = sim_exact){
   
   if(isFALSE(deduplication) && is.null(X2)){
     stop("Second dataset (X2) must be provided when deduplication = FALSE.")
   }
-  
+  if (!is.function(default_similarity_fun)) {
+    stop("default_similarity_fun must be a function.")
+  }
+
   X1 <- as.data.frame(X1)
   if(isTRUE(deduplication)){
     X2 <- X1
@@ -142,13 +148,7 @@ pair_compare <- function(pair_indices,
     a <- X1[[linking_vars[j]]]
     b <- X2[[linking_vars[j]]]
     if (is.null(similarity_funs[[linking_vars[j]]])) {
-      if (is.factor(a)) {
-        a <- as.character(a)
-      }
-      if (is.factor(b)) {
-        b <- as.character(b)
-      }
-      value <- as.integer(a[i1] == b[i2])
+      value <- default_similarity_fun(a[i1], b[i2])
     } else {
       value <- similarity_funs[[linking_vars[j]]](a[i1], b[i2])
     }
@@ -159,4 +159,15 @@ pair_compare <- function(pair_indices,
   }
   return(comparison_data)
 }
-  
+
+
+sim_exact <- function(x, y){
+  if (is.factor(x)) {
+    x <- as.character(x)
+  }
+  if (is.factor(y)) {
+    y <- as.character(y)
+  }
+  return(as.integer(x == y))
+}
+

@@ -10,7 +10,8 @@ pair_compare(
   X2 = NULL,
   deduplication = FALSE,
   linking_vars,
-  similarity_funs = NULL
+  similarity_funs = NULL,
+  default_similarity_fun = sim_exact
 )
 }
 \arguments{
@@ -28,9 +29,12 @@ and \code{i2}, referring to \code{X1} and \code{X2}, respectively.}
 \item{similarity_funs}{Optional list specifying custom similarity functions for
 a subset of the linking variables. Each entry must be named after a linking
 variable and contain a function that takes two vectors as input and returns
-one comparison value per pair. If \code{similarity_funs = NULL}, exact
-agreement is used for all linking variables. Otherwise, exact agreement is
-used for variables without a corresponding function in \code{similarity_funs}.}
+one comparison value per pair.}
+
+\item{default_similarity_fun}{Similarity function used for all linking
+variables without a corresponding function in \code{similarity_funs}.
+It must take two vectors as input and return one comparison value
+per pair. Defaults to exact agreement.}
 }
 \value{
 A matrix with one row per supplied pair and columns named by
