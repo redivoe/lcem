@@ -34,7 +34,7 @@ one comparison value per pair.}
 \item{default_similarity_fun}{Similarity function used for all linking
 variables without a corresponding function in \code{similarity_funs}.
 It must take two vectors as input and return one comparison value
-per pair. Defaults to exact agreement.}
+per pair. Defaults to exact similarity.}
 }
 \value{
 A matrix with one row per supplied pair and columns named by
